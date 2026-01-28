@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semáforo Emocional</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>¿Cómo te sentiste hoy?</h1>
+            <p class="date" id="currentDate"></p>
+        </header>
+
+        <div class="mood-buttons">
+            <button class="mood-btn happy" data-mood="happy">
+                <span class="emoji">😊</span>
+                <span class="label">Feliz</span>
+            </button>
+
+            <button class="mood-btn neutral" data-mood="neutral">
+                <span class="emoji">😐</span>
+                <span class="label">Neutral</span>
+            </button>
+
+            <button class="mood-btn sad" data-mood="sad">
+                <span class="emoji">😢</span>
+                <span class="label">Triste</span>
+            </button>
+        </div>
+
+        <div class="weekly-summary" id="weeklySummary">
+            <h2>Resumen de la semana</h2>
+            <div class="summary-content" id="summaryContent"></div>
+            <button class="reset-btn" id="resetBtn">Reiniciar semana</button>
+        </div>
+
+        <div class="history" id="historySection">
+            <h3>Historial reciente</h3>
+            <div class="history-list" id="historyList"></div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <p id="notificationText"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

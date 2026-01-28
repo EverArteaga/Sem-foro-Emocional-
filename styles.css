@@ -1,0 +1,248 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: background 0.8s ease;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Clases para cambiar el fondo según el ánimo predominante */
+body.happy-week {
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+}
+
+body.neutral-week {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+body.sad-week {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.container {
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h1 {
+    font-size: 2em;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.date {
+    color: #666;
+    font-size: 1.1em;
+}
+
+.mood-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.mood-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 25px;
+    border: none;
+    border-radius: 16px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.mood-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.mood-btn:active {
+    transform: translateY(-2px);
+}
+
+.mood-btn .emoji {
+    font-size: 2.5em;
+}
+
+.mood-btn .label {
+    font-weight: 600;
+    font-size: 1.3em;
+}
+
+.mood-btn.happy {
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+    color: #fff;
+}
+
+.mood-btn.neutral {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    color: #333;
+}
+
+.mood-btn.sad {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: #fff;
+}
+
+.weekly-summary {
+    margin-top: 40px;
+    padding: 25px;
+    background: #f8f9fa;
+    border-radius: 16px;
+    display: none;
+}
+
+.weekly-summary.show {
+    display: block;
+}
+
+.weekly-summary h2 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+.summary-content {
+    margin-bottom: 20px;
+}
+
+.mood-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin: 10px 0;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.mood-stat .mood-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mood-stat .emoji {
+    font-size: 1.8em;
+}
+
+.mood-stat .count {
+    font-weight: 700;
+    font-size: 1.2em;
+    color: #333;
+}
+
+.reset-btn {
+    width: 100%;
+    padding: 12px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.reset-btn:hover {
+    background: #5a6268;
+}
+
+.history {
+    margin-top: 30px;
+}
+
+.history h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    font-size: 0.95em;
+}
+
+.history-item .emoji {
+    font-size: 1.5em;
+}
+
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #28a745;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transform: translateX(400px);
+    transition: transform 0.4s ease;
+    z-index: 1000;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification p {
+    margin: 0;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 1.6em;
+    }
+
+    .mood-btn {
+        padding: 20px;
+    }
+
+    .mood-btn .emoji {
+        font-size: 2em;
+    }
+
+    .mood-btn .label {
+        font-size: 1.1em;
+    }
+}
